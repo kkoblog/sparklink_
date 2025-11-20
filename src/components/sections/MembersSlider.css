@@ -1,0 +1,457 @@
+.members-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination-dots {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(250, 76, 61, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: #fa4c3d;
+  transform: scale(1.3);
+}
+
+.dot:hover {
+  background-color: rgba(250, 76, 61, 0.6);
+}
+
+.slider-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+}
+
+.slider-content:active {
+  cursor: grabbing;
+}
+
+/* 動画ページ */
+.video-page {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.video-question {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  background-color: rgba(250, 76, 61, 0.9);
+  padding: 6px 12px;
+  border-radius: 15px;
+  text-align: left;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.video-container {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 6;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
+  position: relative;
+}
+
+.member-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.member-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.member-video.position-top,
+.member-image.position-top {
+  object-position: center top;
+}
+
+.member-video.position-top-offset,
+.member-image.position-top-offset {
+  object-position: center 20%;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+  color: #666;
+}
+
+.placeholder-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.video-placeholder p {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.placeholder-text {
+  font-size: 14px !important;
+  color: #999 !important;
+  font-weight: 400 !important;
+}
+
+.member-info-box {
+  width: 100%;
+  max-width: 380px;
+  background-color: #fafafa;
+  border-radius: 15px;
+  padding: 18px 22px;
+  text-align: left;
+}
+
+.member-info-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.member-info-title {
+  font-size: 12px;
+  color: #fa4c3d;
+  margin-bottom: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.member-info-description {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.member-info-specialty {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+}
+
+.specialty-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.specialty-text {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.specialty-skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.specialty-skills li {
+  font-size: 13px;
+  color: #333;
+  padding: 3px 0;
+}
+
+.specialty-skills li:before {
+  content: '・';
+  color: #fa4c3d;
+  margin-right: 5px;
+}
+
+.swipe-hint-horizontal {
+  font-size: 13px;
+  color: #fa4c3d;
+  font-weight: 500;
+  letter-spacing: 1px;
+  animation: slideHint 2s infinite;
+  margin-top: 5px;
+}
+
+@keyframes slideHint {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* メンバー一覧ページ */
+.members-list-page {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.members-list-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fa4c3d;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.member-card {
+  background-color: #fafafa;
+  border-radius: 15px;
+  padding: 30px 25px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  border-color: #fa4c3d;
+  box-shadow: 0 8px 20px rgba(250, 76, 61, 0.15);
+}
+
+.member-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fa4c3d, #ff7a6b);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 auto 15px;
+}
+
+.member-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.member-role {
+  font-size: 13px;
+  color: #fa4c3d;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.member-description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.back-to-top-btn {
+  background-color: #fa4c3d;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  letter-spacing: 1px;
+}
+
+.back-to-top-btn:hover {
+  background-color: #e63d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(250, 76, 61, 0.3);
+}
+
+.back-to-top-btn:active {
+  transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .video-page {
+    padding: 15px 20px 0;
+    gap: 10px;
+  }
+
+  .video-question {
+    font-size: 10px;
+    padding: 5px 10px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .video-container {
+    max-width: 280px;
+  }
+
+  .member-info-box {
+    padding: 15px 18px;
+    max-width: 280px;
+  }
+
+  .member-info-name {
+    font-size: 16px;
+  }
+
+  .member-info-title {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .member-info-description {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .specialty-label {
+    font-size: 10px;
+  }
+
+  .specialty-text {
+    font-size: 12px;
+  }
+
+  .specialty-skills li {
+    font-size: 11px;
+    padding: 2px 0;
+  }
+
+  .swipe-hint-horizontal {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+
+  .members-list-page {
+    padding: 0 20px;
+  }
+
+  .members-list-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .members-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .member-card {
+    padding: 15px;
+    flex-direction: row;
+    text-align: left;
+    gap: 15px;
+  }
+
+  .member-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .member-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .member-name {
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+
+  .member-role {
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .member-description {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .back-to-top-btn {
+    padding: 10px 30px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .pagination-dots {
+    top: 20px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    gap: 10px;
+  }
+}
+

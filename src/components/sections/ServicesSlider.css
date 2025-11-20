@@ -1,0 +1,179 @@
+.services-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.services-slider .pagination-dots {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.services-slider .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(250, 76, 61, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.services-slider .dot.active {
+  background-color: #fa4c3d;
+  transform: scale(1.3);
+}
+
+.services-slider .dot:hover {
+  background-color: rgba(250, 76, 61, 0.6);
+}
+
+.services-slider .slider-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+}
+
+.services-slider .slider-content:active {
+  cursor: grabbing;
+}
+
+/* サービスページ */
+.service-page {
+  width: 100%;
+  max-width: 700px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-number {
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(250, 76, 61, 0.15);
+  line-height: 1;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.service-page-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fa4c3d;
+  margin-bottom: 25px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.service-page-description {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.service-page-features {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  max-width: 500px;
+  background-color: #fafafa;
+  border-radius: 20px;
+  padding: 30px 40px;
+}
+
+.service-page-features li {
+  font-size: 16px;
+  color: #333;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.service-page-features li:last-child {
+  border-bottom: none;
+}
+
+.service-page-features li:before {
+  content: '▶︎ ';
+  color: #fa4c3d;
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+.swipe-hint-horizontal {
+  font-size: 16px;
+  color: #fa4c3d;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 40px;
+  animation: slideHintHorizontal 2s infinite;
+}
+
+@keyframes slideHintHorizontal {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .service-page {
+    padding: 0 20px;
+  }
+
+  .service-number {
+    font-size: 60px;
+    margin-bottom: 5px;
+  }
+
+  .service-page-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .service-page-description {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .service-page-features {
+    padding: 25px 30px;
+  }
+
+  .service-page-features li {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .swipe-hint-horizontal {
+    font-size: 14px;
+    margin-top: 30px;
+  }
+
+  .services-slider .pagination-dots {
+    top: 20px;
+  }
+
+  .services-slider .dot {
+    width: 10px;
+    height: 10px;
+    gap: 10px;
+  }
+}
+

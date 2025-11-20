@@ -1,0 +1,169 @@
+.philosophy-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.philosophy-slider .pagination-dots {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.philosophy-slider .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(250, 76, 61, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.philosophy-slider .dot.active {
+  background-color: #fa4c3d;
+  transform: scale(1.3);
+}
+
+.philosophy-slider .dot:hover {
+  background-color: rgba(250, 76, 61, 0.6);
+}
+
+.philosophy-slider .slider-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  position: relative;
+}
+
+.philosophy-slider .slider-content:active {
+  cursor: grabbing;
+}
+
+/* 動画ページ */
+.philosophy-video-page {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.philosophy-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+  color: #666;
+}
+
+.placeholder-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.video-placeholder p {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* テキストページ */
+.philosophy-text-page {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.philosophy-page-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fa4c3d;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.philosophy-page-description {
+  font-size: 20px;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* スワイプヒント */
+.swipe-hint-vertical {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #fa4c3d;
+  font-weight: 500;
+  letter-spacing: 1px;
+  animation: slideHintVertical 2s infinite;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 8px 20px;
+  border-radius: 20px;
+}
+
+@keyframes slideHintVertical {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+
+  .philosophy-text-page {
+    padding: 0 20px;
+  }
+
+  .philosophy-page-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .philosophy-page-description {
+    font-size: 16px;
+  }
+
+  .swipe-hint-vertical {
+    font-size: 12px;
+    bottom: 100px;
+    padding: 6px 15px;
+  }
+
+  .philosophy-slider .pagination-dots {
+    top: 20px;
+  }
+
+  .philosophy-slider .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
